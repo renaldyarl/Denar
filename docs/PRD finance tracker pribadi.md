@@ -296,10 +296,3 @@ Risiko terbesarnya ada di auto-capture, karena app ini bergantung pada format no
 | HP rusak atau hilang | Semua data hilang | Pengingat backup mingguan dan backup ke Google Drive |
 | Listener bisa membaca semua notifikasi | Data pribadi lain ikut tersimpan | Hanya simpan notifikasi dari app di allowlist, dan hapus otomatis setelah 30 hari |
 | Proyek berhenti di tengah jalan | App tidak pernah dipakai | MVP dibuat kecil dan langsung dipakai sebelum menambah fitur |
-
-Open questions:
-
-- [ ] Dari 7 app (myBCA, Livin’, Jago, SeaBank, GoPay, ShopeePay, DANA), mana 3 yang paling sering dipakai untuk didahulukan di parser?
-- [ ] Kumpulkan contoh teks notifikasi transaksi dari setiap app sebagai bahan template parser.
-- [ ] Jadwal pengeluaran dipisahkan dari jatah harian, atau ikut dibagi rata per hari?
-- [ ] Kurs USD diisi manual, atau diambil otomatis saat online?
