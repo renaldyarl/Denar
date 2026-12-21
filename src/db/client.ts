@@ -21,9 +21,19 @@ function prepareDatabase(): Promise<void> {
   preparing ??= (async () => {
     // The change listener lets useLiveQuery re-run queries when their tables change.
     const sqlite = await openDatabaseAsync('denar.db', { enableChangeListener: true });
-    await sqlite.execAsync('PRAGMA foreign_keys = ON;');
+    // Foreign keys stay off while migrating. A drizzle-kit table rebuild drops the old table,
+    // which fails while other rows reference it. Its own `PRAGMA foreign_keys=OFF` does not
+    // help: the migrator runs it inside a transaction, where SQLite ignores that pragma.
+    await sqlite.execAsync('PRAGMA foreign_keys = OFF;');
     const opened = drizzle(sqlite, { schema });
     await migrate(opened, migrations);
+    // With the checks off, verify that the migrations left no dangling reference.
+    const violations = await sqlite.getAllAsync<{ table: string }>('PRAGMA foreign_key_check;');
+    if (violations.length > 0) {
+      const tables = [...new Set(violations.map((violation) => violation.table))].join(', ');
+      throw new Error(`Foreign key check failed after migrating, in: ${tables}`);
+    }
+    await sqlite.execAsync('PRAGMA foreign_keys = ON;');
     database = opened;
   })();
   return preparing;
